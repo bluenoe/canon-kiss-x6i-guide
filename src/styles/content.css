@@ -1,0 +1,793 @@
+.content {
+  min-width: 0;
+}
+
+.page-head {
+  margin-bottom: 2.25rem;
+}
+
+.breadcrumb {
+  margin-bottom: 0.6rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+h1 {
+  font-size: clamp(1.75rem, 1.4rem + 1.6vw, 2.35rem);
+  font-weight: 740;
+  letter-spacing: -0.015em;
+  line-height: 1.2;
+}
+
+.lead {
+  margin-top: 0.9rem;
+  color: var(--muted);
+  font-size: 1.1rem;
+  line-height: 1.65;
+  text-wrap: pretty;
+}
+
+.content h2 {
+  scroll-margin-top: calc(var(--header-height) + 1.5rem);
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.content h3 {
+  font-size: 1.1rem;
+  font-weight: 680;
+}
+
+.lesson-section {
+  margin-top: 3rem;
+}
+
+.inline-toc + .lesson-section {
+  margin-top: 0;
+}
+
+.lesson-section > * + * {
+  margin-top: 1.15rem;
+}
+
+.lesson-section > h2 + * {
+  margin-top: 0.9rem;
+}
+
+.lesson-section > * + :is(.figure, .table-figure, .recipe, .callout) {
+  margin-top: 1.6rem;
+}
+
+.lesson-section > :is(.figure, .table-figure, .recipe, .callout) + * {
+  margin-top: 1.6rem;
+}
+
+/* ── Thuật ngữ ── */
+.term {
+  display: inline;
+  border-radius: 2px;
+  color: inherit;
+  text-align: inherit;
+  text-decoration: underline dashed var(--accent) 1.5px;
+  text-underline-offset: 0.28em;
+}
+
+.term:hover,
+.term[data-open] {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+/* ── Danh sách ── */
+.bullets {
+  padding-left: 1.2rem;
+  list-style: disc;
+}
+
+.bullets li::marker {
+  color: var(--muted);
+}
+
+.bullets li + li,
+.steps li + li {
+  margin-top: 0.55rem;
+}
+
+.steps {
+  counter-reset: step;
+}
+
+.steps li {
+  display: grid;
+  grid-template-columns: 1.7rem minmax(0, 1fr);
+  gap: 0.7rem;
+  counter-increment: step;
+}
+
+.steps li::before,
+.marker {
+  display: grid;
+  place-items: center;
+  width: 1.7rem;
+  height: 1.7rem;
+  border-radius: 50%;
+  font-family: var(--font-display);
+  font-size: 0.86rem;
+  font-weight: 680;
+  line-height: 1;
+}
+
+.steps li::before {
+  content: counter(step);
+  background: var(--surface-strong);
+}
+
+.marker {
+  flex: none;
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.defs > div {
+  display: grid;
+  grid-template-columns: minmax(0, 13rem) minmax(0, 1fr);
+  gap: 0.25rem 1.25rem;
+  padding: 0.85rem 0;
+  border-top: 1px solid var(--line);
+}
+
+.defs > div:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+.defs dt {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  font-weight: 600;
+}
+
+/* ── Hộp nhấn mạnh ── */
+.callout {
+  --tone: var(--ink);
+  padding: 1rem 1.2rem 1.1rem;
+  border-radius: var(--radius);
+  background: var(--tone-bg, var(--surface));
+}
+
+.callout-tip {
+  --tone: var(--tip);
+  --tone-bg: var(--tip-bg);
+}
+
+.callout-warning {
+  --tone: var(--warning);
+  --tone-bg: var(--warning-bg);
+}
+
+.callout-tradeoff {
+  --tone: var(--tradeoff);
+  --tone-bg: var(--tradeoff-bg);
+}
+
+.callout > p + p {
+  margin-top: 0.5rem;
+}
+
+.callout-title {
+  display: flex;
+  gap: 0.6rem;
+  font-weight: 600;
+}
+
+.callout-title .icon,
+.callout-kind {
+  color: var(--tone);
+}
+
+.callout-title .icon {
+  margin-top: 0.22rem;
+}
+
+.callout code {
+  background: color-mix(in srgb, var(--tone) 13%, transparent);
+}
+
+/* ── Bảng ── */
+.table-scroll {
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.93rem;
+  line-height: 1.55;
+}
+
+th,
+td {
+  padding: 0.65rem 0.9rem;
+  text-align: left;
+  vertical-align: top;
+}
+
+thead :is(th, td) {
+  background: var(--surface);
+  font-weight: 600;
+}
+
+td code,
+tbody th code {
+  white-space: nowrap;
+}
+
+tbody tr {
+  border-top: 1px solid var(--line);
+}
+
+tbody th {
+  font-weight: 600;
+}
+
+figcaption {
+  margin-top: 0.6rem;
+  color: var(--muted);
+  font-size: 0.88rem;
+  line-height: 1.55;
+}
+
+/* ── Bộ thông số gợi ý, dựng theo màn hình thông số của máy ── */
+.recipe {
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: #1d2026;
+  color: #f0f2f5;
+}
+
+:root[data-theme='dark'] .recipe {
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+.recipe-title {
+  padding: 0.7rem 1.1rem;
+  color: #b4bac6;
+  font-size: 0.9rem;
+}
+
+.recipe dl {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px;
+  border-top: 1px solid #353a44;
+  background: #353a44;
+}
+
+.recipe dl > div {
+  padding: 0.75rem 1.1rem 0.85rem;
+  background: #1d2026;
+}
+
+/* Ô cuối giãn hết hàng để không hở nền khi số ô không chia hết cho 3. */
+.recipe dl > div:last-child:nth-child(3n + 1) {
+  grid-column: span 3;
+}
+
+.recipe dl > div:last-child:nth-child(3n + 2) {
+  grid-column: span 2;
+}
+
+.recipe dt {
+  color: #a9b0bd;
+  font-size: 0.82rem;
+}
+
+.recipe-value {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-stretch: 88%;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.35;
+}
+
+.recipe-note {
+  display: block;
+  color: #a9b0bd;
+  font-size: 0.82rem;
+  line-height: 1.45;
+}
+
+/* ── Hình minh họa ── */
+.figure svg {
+  display: block;
+  width: 100%;
+  max-width: 36rem;
+  height: auto;
+  margin: 0 auto;
+}
+
+.figure {
+  padding: 1.25rem 1.25rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.f-text {
+  fill: var(--ink);
+  font: 600 15px var(--font-body);
+}
+
+.f-text-muted {
+  fill: var(--muted);
+  font-weight: 400;
+}
+
+.f-num {
+  fill: var(--ink);
+  font: 600 15px var(--font-display);
+  font-stretch: 88%;
+  text-anchor: middle;
+}
+
+.f-num-small {
+  font-size: 13px;
+}
+
+.f-num-large {
+  font-size: 18px;
+}
+
+.f-num-accent {
+  fill: var(--accent);
+}
+
+.f-on-accent {
+  fill: var(--on-accent);
+}
+
+.f-on-neutral {
+  fill: var(--bg);
+}
+
+.f-line {
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: 1.4;
+}
+
+.f-thick {
+  stroke-width: 2.4;
+}
+
+.f-body {
+  fill: var(--surface);
+  stroke: var(--muted);
+  stroke-width: 1.6;
+}
+
+.f-soft {
+  fill: var(--surface-strong);
+  stroke: var(--muted);
+  stroke-width: 1.4;
+}
+
+.f-switch {
+  fill: var(--bg);
+  stroke: var(--muted);
+}
+
+.f-solid {
+  fill: var(--ink);
+}
+
+.f-mid {
+  fill: color-mix(in srgb, var(--muted) 75%, var(--bg));
+}
+
+.f-dim {
+  fill: color-mix(in srgb, var(--muted) 32%, var(--bg));
+}
+
+.f-ground {
+  fill: color-mix(in srgb, var(--muted) 20%, var(--bg));
+}
+
+.f-panel {
+  fill: var(--surface);
+}
+
+.f-skin {
+  fill: color-mix(in srgb, var(--muted) 26%, var(--bg));
+}
+
+.f-accent {
+  fill: var(--accent);
+}
+
+.f-accent-soft {
+  fill: color-mix(in srgb, var(--accent) 16%, var(--bg));
+}
+
+.f-bar {
+  fill: color-mix(in srgb, var(--accent) 72%, var(--bg));
+}
+
+.f-leader {
+  stroke: var(--accent);
+  stroke-width: 1.5;
+}
+
+.f-marker {
+  fill: var(--accent);
+}
+
+.f-marker-text {
+  fill: var(--on-accent);
+  font: 700 14px var(--font-display);
+  text-anchor: middle;
+}
+
+.f-screen {
+  fill: #1d2026;
+}
+
+.f-screen-text text {
+  fill: #f0f2f5;
+  font: 600 25px var(--font-display);
+  font-stretch: 88%;
+}
+
+.f-screen-text .f-screen-small {
+  fill: #b4bac6;
+  font-size: 16px;
+}
+
+.f-zone,
+.f-key {
+  fill: none;
+  stroke-width: 6;
+  stroke-linecap: round;
+}
+
+.f-zone-you,
+.f-key-you {
+  stroke: var(--accent);
+}
+
+.f-zone-auto,
+.f-key-auto {
+  stroke: var(--tip);
+}
+
+.f-blade {
+  stroke: var(--bg);
+  stroke-width: 1.4;
+}
+
+.f-hole {
+  fill: var(--bg);
+}
+
+.f-cup {
+  stroke-width: 5;
+}
+
+.f-grain {
+  fill: var(--ink);
+  opacity: 0.55;
+}
+
+.f-grain-light {
+  fill: var(--accent);
+  opacity: 0.6;
+}
+
+.f-frame {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2.4;
+}
+
+.f-tag {
+  fill: var(--accent);
+}
+
+.f-tag-neutral {
+  fill: var(--ink);
+}
+
+.f-shade {
+  fill: var(--bg);
+  opacity: 0.55;
+}
+
+.f-af {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.8;
+}
+
+.f-af-active {
+  fill: color-mix(in srgb, var(--accent) 25%, transparent);
+  stroke: var(--accent);
+  stroke-width: 3.2;
+}
+
+/* ── Bài trước, bài tiếp theo ── */
+.pager {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-top: 4rem;
+}
+
+.pager a {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 4.5rem;
+  padding: 0.8rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  color: var(--ink);
+  font-weight: 600;
+  line-height: 1.4;
+  text-decoration: none;
+}
+
+.pager a:hover {
+  border-color: var(--accent);
+}
+
+.pager small {
+  display: block;
+  color: var(--muted);
+  font-size: 0.84rem;
+  font-weight: 400;
+}
+
+.pager-next {
+  grid-column: 2;
+  justify-content: flex-end;
+  text-align: right;
+}
+
+/* ── Trang bắt đầu ── */
+.home section {
+  margin-top: 3rem;
+}
+
+.home h2 + * {
+  margin-top: 0.8rem;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.6rem;
+}
+
+.shortcuts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 2rem;
+}
+
+.shortcuts a {
+  display: block;
+  padding: 0.6rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.chapter-list > li {
+  display: grid;
+  grid-template-columns: 2.5rem minmax(0, 1fr);
+  padding: 1.4rem 0;
+  border-top: 1px solid var(--line);
+}
+
+.chapter-list-number {
+  color: var(--accent);
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.chapter-list h3 {
+  font-size: 1.15rem;
+}
+
+.chapter-list p {
+  margin-top: 0.3rem;
+  color: var(--muted);
+}
+
+.chapter-list ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.15rem 1.25rem;
+  margin-top: 0.5rem;
+}
+
+.chapter-list ul a {
+  display: inline-block;
+  padding: 0.2rem 0;
+}
+
+/* ── Từ điển ── */
+.glossary-search {
+  position: sticky;
+  top: calc(var(--header-height) + 0.75rem);
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  height: 52px;
+  padding: 0 1rem;
+  border: 1px solid var(--muted);
+  border-radius: var(--radius);
+  background: var(--bg);
+  color: var(--muted);
+}
+
+.glossary-search:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent);
+}
+
+.glossary-search input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  border: 0;
+  outline: 0;
+  background: none;
+  color: var(--ink);
+}
+
+.glossary-search span {
+  font-size: 0.86rem;
+  white-space: nowrap;
+}
+
+.glossary-group {
+  margin-top: 2.75rem;
+}
+
+.content .glossary-group h2 {
+  margin-bottom: 0.9rem;
+  scroll-margin-top: calc(var(--header-height) + 5.5rem);
+}
+
+.glossary-entry {
+  display: grid;
+  grid-template-columns: 11.5rem minmax(0, 1fr);
+  gap: 0.5rem 1.5rem;
+  padding: 1.3rem 0;
+  border-top: 1px solid var(--line);
+  scroll-margin-top: calc(var(--header-height) + 5rem);
+}
+
+.glossary-entry[data-highlighted] {
+  margin: 0 -1rem;
+  padding-inline: 1rem;
+  border-radius: var(--radius);
+  border-color: transparent;
+  background: var(--accent-soft);
+}
+
+.glossary-entry header p {
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.glossary-entry header .on-camera {
+  margin-top: 0.4rem;
+}
+
+.see-also {
+  margin-top: 0.8rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.empty {
+  padding: 3rem 0;
+  text-align: center;
+}
+
+.empty .button {
+  margin-top: 1rem;
+}
+
+@media (max-width: 767px) {
+  .content h2 {
+    font-size: 1.35rem;
+  }
+
+  .lead {
+    font-size: 1.03rem;
+  }
+
+  .figure {
+    padding: 0.75rem 0.5rem 0.75rem;
+  }
+
+  .figure figcaption {
+    padding: 0 0.4rem;
+  }
+
+  .defs > div,
+  .glossary-entry {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .defs dd {
+    padding-left: 2.35rem;
+  }
+
+  /* Bảng rộng cuộn ngang, cột đầu đứng yên để không mất ngữ cảnh. */
+  table {
+    min-width: 34rem;
+  }
+
+  tr > :first-child {
+    position: sticky;
+    left: 0;
+    max-width: 9.5rem;
+    border-right: 1px solid var(--line);
+  }
+
+  tbody tr > :first-child {
+    background: var(--bg);
+  }
+
+  .recipe dl {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .recipe dl > div:last-child:nth-child(n) {
+    grid-column: auto;
+  }
+
+  .recipe dl > div:last-child:nth-child(odd) {
+    grid-column: span 2;
+  }
+
+  .shortcuts {
+    grid-template-columns: 1fr;
+  }
+
+  .pager {
+    grid-template-columns: 1fr;
+    margin-top: 3rem;
+  }
+
+  .pager-next {
+    grid-column: 1;
+  }
+}
+
+/* Bảng hai cột vừa khít điện thoại, không cần cuộn. */
+@media (max-width: 767px) {
+  table:not(:has(thead > tr > :nth-child(3))) {
+    min-width: 0;
+  }
+}
+
+@media print {
+  .callout,
+  .recipe,
+  .figure,
+  tr {
+    break-inside: avoid;
+  }
+}

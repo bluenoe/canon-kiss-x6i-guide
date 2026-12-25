@@ -1,0 +1,215 @@
+:root {
+  color-scheme: light;
+  --bg: #ffffff;
+  --surface: #f4f5f7;
+  --surface-strong: #e9ebef;
+  --ink: #1a1d23;
+  --muted: #59606e;
+  --line: #dfe2e8;
+  --accent: #c0112e;
+  --accent-soft: #fbe9ec;
+  --on-accent: #ffffff;
+  --tip: #17694a;
+  --tip-bg: #e9f5ef;
+  --warning: #8a4b00;
+  --warning-bg: #fdf1df;
+  --tradeoff: #2a51a3;
+  --tradeoff-bg: #eaf0fb;
+  --shadow: 0 12px 32px rgb(20 24 34 / 0.16), 0 0 0 1px var(--line);
+  --backdrop: rgb(16 19 26 / 0.45);
+
+  --font-body: 'Be Vietnam Pro', system-ui, sans-serif;
+  --font-display: 'Archivo Variable', 'Be Vietnam Pro', system-ui, sans-serif;
+  --header-height: 60px;
+  --radius: 8px;
+}
+
+/* Chỉ áp dụng trên màn hình, để bản in luôn có nền trắng. */
+@media screen {
+  :root[data-theme='dark'] {
+    color-scheme: dark;
+    --bg: #14161a;
+    --surface: #1c1f25;
+    --surface-strong: #282c34;
+    --ink: #e4e7ec;
+    --muted: #a0a7b4;
+    --line: #2e323b;
+    --accent: #ff7a88;
+    --accent-soft: #2d1b20;
+    --on-accent: #22070c;
+    --tip: #7fd3ab;
+    --tip-bg: #15291f;
+    --warning: #f2bd6e;
+    --warning-bg: #2e2312;
+    --tradeoff: #9dbbf7;
+    --tradeoff-bg: #1a2438;
+    --shadow: 0 12px 32px rgb(0 0 0 / 0.5), 0 0 0 1px #343943;
+    --backdrop: rgb(0 0 0 / 0.6);
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scrollbar-gutter: stable;
+}
+
+/* Khóa cuộn nền khi có hộp thoại đang mở. */
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 1rem/1.7 var(--font-body);
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+dl,
+dd,
+figure {
+  margin: 0;
+}
+
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: 0;
+  background: none;
+  padding: 0;
+}
+
+a {
+  color: var(--accent);
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+
+[tabindex='-1']:focus {
+  outline: none;
+}
+
+/* Tên nút, menu và con số trên máy: chữ hẹp giống ký hiệu in trên thân máy. */
+code,
+kbd {
+  font-family: var(--font-display);
+  font-stretch: 88%;
+  font-weight: 560;
+  font-size: 0.95em;
+  font-variant-numeric: tabular-nums;
+}
+
+code {
+  padding: 0.08em 0.36em;
+  border-radius: 4px;
+  background: var(--surface-strong);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.icon {
+  flex: none;
+}
+
+.icon-button {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius);
+  color: var(--muted);
+}
+
+.icon-button:hover {
+  background: var(--surface-strong);
+  color: var(--ink);
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 1.1rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.button:hover {
+  background: var(--surface);
+}
+
+.button-primary {
+  border-color: transparent;
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.button-primary:hover {
+  background: color-mix(in srgb, var(--accent) 88%, var(--ink));
+}
+
+.skip-link {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: 50;
+  padding: 0.6rem 1rem;
+  border-radius: var(--radius);
+  background: var(--ink);
+  color: var(--bg);
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

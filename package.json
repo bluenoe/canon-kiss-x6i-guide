@@ -1,0 +1,27 @@
+{
+  "name": "kiss-x6i-docs",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "typecheck": "tsc --noEmit",
+    "check:content": "node scripts/check-content.ts",
+    "build": "npm run typecheck && npm run check:content && vite build",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6"
+  },
+  "dependencies": {
+    "@fontsource-variable/archivo": "^5.3.1",
+    "@fontsource/be-vietnam-pro": "^5.3.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  }
+}

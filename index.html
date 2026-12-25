@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="vi" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      name="description"
+      content="Tài liệu học chụp ảnh từ đầu với Canon EOS Kiss X6i (650D) và ống kit 18-55mm, có từ điển thuật ngữ bấm để xem."
+    />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <title>Học chụp ảnh với Canon Kiss X6i</title>
+    <script>
+      // Đặt giao diện trước khi vẽ để không bị chớp sáng khi đang dùng nền tối.
+      try {
+        if (localStorage.getItem('kiss-x6i-theme') === 'dark') document.documentElement.dataset.theme = 'dark'
+      } catch {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
